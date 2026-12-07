@@ -1,0 +1,4 @@
+interface:
+  display_name: "Delegation Gate"
+  short_description: "担当範囲と完了条件をそろえて委譲し、根拠を確認して結果を統合する"
+  default_prompt: "$delegation-gate を使い、この依頼の独立した部分を委譲してください。"

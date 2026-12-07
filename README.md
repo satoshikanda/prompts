@@ -11,6 +11,7 @@
 
 ```
 .
+├─ agents/               # Codex・Claude Code の共通方針、スキル、役割定義
 ├─ infographic/          # インフォグラフィック作成用プロンプト
 │  ├─ infographic_forThinking.md             # CoT (思考フェーズ + 最終出力) 版
 │  ├─ infographicConfluence_forThinking.md   # Confluence  向け
@@ -23,6 +24,10 @@
 │  └─ transcription_gemini.md                  # Gemini向け高精度文字起こし用
 └─ README.md            # 本ファイル
 ```
+
+### agents/
+
+[エージェント設定](agents/README.md)に、共通の AGENTS.md、スキル、Codex／Claude Code の役割定義と、コミットからの配布 ZIP 作成手順をまとめています。
 
 ### infographic/
 
