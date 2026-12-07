@@ -25,3 +25,9 @@ tmp/
 # credentials #
 ################
 .env
+
+# Local agent work records and generated bundles
+.continuity/
+WORK.md
+agent-settings*.zip
+/.agent-memory/

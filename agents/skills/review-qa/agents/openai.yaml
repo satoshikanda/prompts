@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review QA"
+  short_description: "原要求と実物を照合し、指摘の根拠と影響を整理して検証につなぐ"
+  default_prompt: "$review-qa を使い、この変更を原要求と実物からレビューしてください。"

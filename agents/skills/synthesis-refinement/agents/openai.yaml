@@ -1,0 +1,4 @@
+interface:
+  display_name: "Synthesis Refinement"
+  short_description: "具体と抽象を往復して複雑な統合と副作用確認を安全に行う"
+  default_prompt: "Use $synthesis-refinement to extract governing invariants and reapply them to the concrete task."

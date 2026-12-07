@@ -1,0 +1,4 @@
+interface:
+  display_name: "Work Record"
+  short_description: "調査や変更の開始・再開から完了まで、一つの作業記録を確実に残す"
+  default_prompt: "$work-record を使い、この作業の記録を確認して開始してください。"
