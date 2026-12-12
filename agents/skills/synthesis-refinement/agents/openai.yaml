@@ -1,4 +1,4 @@
 interface:
   display_name: "Synthesis Refinement"
-  short_description: "具体と抽象を往復して複雑な統合と副作用確認を安全に行う"
-  default_prompt: "Use $synthesis-refinement to extract governing invariants and reapply them to the concrete task."
+  short_description: "複数の根拠を照らし合わせ、結論や修正がどこまで成り立つか確かめる"
+  default_prompt: "$synthesis-refinement を使って、資料や観測を結びつけ、結論を左右する条件と例外を確かめてください。"
