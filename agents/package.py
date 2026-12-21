@@ -25,6 +25,7 @@ def archive(commit, output):
     wanted = {
         "agents/AGENTS.md": (".codex/AGENTS.md",),
         "agents/claude/CLAUDE.md": (".claude/CLAUDE.md",),
+        "agents/codex/agents/user_perspective.toml": (".codex/agents/user_perspective.toml",),
     }
     for role in ROLES:
         for runtime, ext in (("codex", "toml"), ("claude", "md")):
