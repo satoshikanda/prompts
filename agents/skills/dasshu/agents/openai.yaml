@@ -1,0 +1,4 @@
+interface:
+  display_name: 文章のAI臭を取る
+  short_description: 書き手の言い方と事実を残し、借り物めいた説明や結びを見直します
+  default_prompt: $dasshu でこの文章のAI臭を取って。書き手の言い方を残して、本文だけ返して。
