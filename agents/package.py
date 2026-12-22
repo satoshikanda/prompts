@@ -7,7 +7,7 @@ import subprocess
 import zipfile
 
 SHARED_SKILLS = (
-    "delegation-gate", "file-memory", "handoff",
+    "dasshu", "delegation-gate", "file-memory", "handoff",
     "review-qa", "work-record",
 )
 CODEX_ONLY = ("synthesis-refinement",)
@@ -34,7 +34,12 @@ def archive(commit, output):
     for skill in SHARED_SKILLS + CODEX_ONLY:
         source = f"agents/skills/{skill}/"
         targets = (".codex", ".claude") if skill in SHARED_SKILLS else (".codex",)
-        for path in git("ls-tree", "-rz", "--name-only", commit_id, "--", source).decode().split("\0"):
+        paths = git("ls-tree", "-rz", "--name-only", commit_id, "--", source)
+        # Commits before dasshu have neither the skill nor a rule requiring it.
+        if skill == "dasshu" and not paths:
+            if b"$dasshu" not in git("cat-file", "blob", f"{commit_id}:agents/AGENTS.md"):
+                continue
+        for path in paths.decode().split("\0"):
             if not path:
                 continue
             rel = path.removeprefix(source)
