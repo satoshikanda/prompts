@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planning"
+  short_description: "ゴールと達成の確かめ方を定め、作業の順序と方針を見直す"
+  default_prompt: "$planning を使い、この依頼のゴールと成功条件を確かめて、最初に試すことと方針を見直す条件を決めてください。"
