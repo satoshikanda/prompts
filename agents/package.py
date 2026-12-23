@@ -8,7 +8,7 @@ import zipfile
 
 SHARED_SKILLS = (
     "dasshu", "delegation-gate", "file-memory", "handoff",
-    "review-qa", "work-record",
+    "planning", "review-qa", "work-record",
 )
 CODEX_ONLY = ("synthesis-refinement",)
 SKILL_FILE_TYPES = {".md", ".yaml", ".py", ".sh", ".mjs"}
@@ -35,9 +35,9 @@ def archive(commit, output):
         source = f"agents/skills/{skill}/"
         targets = (".codex", ".claude") if skill in SHARED_SKILLS else (".codex",)
         paths = git("ls-tree", "-rz", "--name-only", commit_id, "--", source)
-        # Commits before dasshu have neither the skill nor a rule requiring it.
-        if skill == "dasshu" and not paths:
-            if b"$dasshu" not in git("cat-file", "blob", f"{commit_id}:agents/AGENTS.md"):
+        # Older commits predate both the skill and the rule that requires it.
+        if skill in ("dasshu", "planning") and not paths:
+            if f"${skill}".encode() not in git("cat-file", "blob", f"{commit_id}:agents/AGENTS.md"):
                 continue
         for path in paths.decode().split("\0"):
             if not path:
